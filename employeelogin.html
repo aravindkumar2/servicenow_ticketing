@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/employeelogin.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="portal-header">
+      <h1 class="portal-title">Service Desk Portal</h1>
+      <p class="portal-subtitle">User Login</p>
+    </div>
+ 
+
+    <!-- ================= EMAIL ================= -->
+    <input type="email" id="email" placeholder="Email" onfocus="showFieldValidation('email')"
+      onblur="validateField('email')">
+    <p id="email_error" class="error-msg"></p>
+
+
+    <!-- ================= PASSWORD ================= -->
+    <input type="password" id="password" placeholder="Password" onfocus="showFieldValidation('password')"
+      onblur="validateField('password')">
+    <p id="password_error" class="error-msg"></p>
+
+
+    <!-- ================= CAPTCHA ================= -->
+    <div class="captcha-row">
+
+      <canvas id="captchaCanvas" width="200" height="50"></canvas>
+
+      <button type="button" class="captcha-refresh" onclick="generateCaptcha()" title="Refresh Captcha">
+        🔄
+      </button>
+
+
+    </div>
+
+    <input type="text" id="captchaInput" placeholder="Enter CAPTCHA" onfocus="showFieldValidation('captchaInput')"
+      onblur="validateField('captchaInput')">
+    <p id="captchaInput_error" class="error-msg"></p>
+
+    <div>
+      <!-- ================= LOGIN BUTTON ================= -->
+      <button class="login-btn" onclick="validateLogin()">
+        Login
+      </button>
+    </div>
+
+
+    <!-- ================= REGISTER LINK ================= -->
+    <p class="register-link">
+      New user? <a href="registeremployee.html">Register here</a>
+    </p>
+    <p class="register-link"><a href="about.html?from=login.html">Help?</a>
+
+    </p>
+
+  </div>
+
+
+  <!-- ================= SUPABASE ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="JAVASCRIPT/supabase.js"></script>
+
+  <!-- ================= LOGIN JS ================= -->
+  <script src="JAVASCRIPT/employeelogin.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="JAVASCRIPT/crypto.js"></script>
+
+</body>
+
+</html>

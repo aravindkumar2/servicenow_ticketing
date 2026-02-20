@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./CSS/landing.css" />
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <h2 class="top-title">Dashboard</h2>
+
+    <!-- Profile -->
+    <div class="profile" id="profile">
+      <i class="fa fa-user-circle"></i>
+      <div class="profile-text">
+        <span id="username">Loading...</span>
+        <small id="role">Loading...</small>
+      </div>
+    </div>
+
+    <!-- Profile Dropdown -->
+    <div class="profile-menu" id="profileMenu">
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- PAGE -->
+  <div class="page-bg">
+    <div class="dashboard-card">
+
+      <div class="tiles">
+
+        <div class="tile" data-tile="create"
+             onclick="go('create.html')">
+          <i class="fa fa-plus"></i>
+          <span>Create Ticket</span>
+        </div>
+
+        <div class="tile" data-tile="all"
+             onclick="go('ticket-list.html?mode=all')">
+          <i class="fa fa-list"></i>
+          <span>All Tickets</span>
+        </div>
+
+        <div class="tile" data-tile="self"
+             onclick="go('ticket-list.html?mode=self')">
+          <i class="fa fa-user"></i>
+          <span>My Tickets</span>
+        </div>
+
+        <div class="tile" data-tile="users"
+     onclick="go('ticket-list.html?mode=users')">
+          <i class="fa fa-users"></i>
+          <span>Users</span>
+        </div>
+
+        <div class="tile" data-tile="reports"
+             onclick="go('reports.html')">
+          <i class="fa fa-chart-line"></i>
+          <span>Reports</span>
+        </div>
+
+        <div class="tile" data-tile="assigned"
+             onclick="go('ticket-list.html?mode=assigned')">
+          <i class="fa fa-ticket"></i>
+          <span>Assigned Tickets</span>
+        </div>
+
+        <!-- Future page -->
+        <div class="tile" data-tile="about"
+             onclick="go('about.html')">
+        <i class="fa fa-info-circle"></i>
+          <span>About</span>
+        </div>
+
+ 
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="JAVASCRIPT/entry-check.js"></script> 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./JAVASCRIPT/supabase.js"></script>
+  <script src="./JAVASCRIPT/landing.js"></script>
+  <script src="../JAVASCRIPT/session.js"></script>
+</body>
+</html>

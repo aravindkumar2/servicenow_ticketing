@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Employee</title>
+ 
+  <!-- ✅ FONT AWESOME CDN (IMPORTANT) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+ 
+  <link rel="stylesheet" href="./css/registeremployee.css">
+</head>
+<body>
+ 
+<div class="container">
+  <h2>User Registration</h2>
+  <!-- FIRST NAME -->
+  <div class="input-group">
+    <i class="fa fa-user"></i>
+    <input id="first_name" placeholder="First Name"
+           onfocus="showFieldValidation('first_name')"
+           onblur="validateField('first_name')">
+  </div>
+  <p id="first_name_error" class="error-msg"></p>
+ 
+  <!-- LAST NAME -->
+  <div class="input-group">
+    <i class="fa fa-user"></i>
+    <input id="last_name" placeholder="Last Name"
+           onfocus="showFieldValidation('last_name')"
+           onblur="validateField('last_name')">
+  </div>
+  <p id="last_name_error" class="error-msg"></p>
+ 
+  <!-- EMAIL -->
+  <div class="input-group">
+    <i class="fa fa-envelope"></i>
+    <input id="email" type="email" placeholder="Email"
+           onfocus="showFieldValidation('email')"
+           onblur="validateField('email')">
+  </div>
+  <p id="email_error" class="error-msg"></p>
+ 
+  <!-- PASSWORD -->
+  <div class="input-group">
+    <i class="fa fa-lock"></i>
+    <input id="password" type="password" placeholder="Password"
+           onfocus="showFieldValidation('password')"
+           onblur="validateField('password')"
+           onkeyup="checkPasswordStrength()">
+  </div>
+  <p id="password_error" class="error-msg"></p>
+ 
+  <!-- PASSWORD RULES -->
+  <ul class="password-rules" id="password-rules">
+    <li id="len">✖ At least 8 characters</li>
+    <li id="upper">✖ One uppercase letter</li>
+    <li id="lower">✖ One lowercase letter</li>
+    <li id="number">✖ One number</li>
+    <li id="special">✖ One special character (@ $ ! % * ? &)</li>
+  </ul>
+ 
+  <!-- ROLE -->
+  <div class="input-group">
+    <i class="fa fa-user-tag"></i>
+    <select id="role" onchange="toggleFields()">
+      <option value="">Select Role</option>
+      <option value="end_user">End User</option>
+      <option value="itil">ITIL User</option>
+    </select>
+  </div>
+ 
+  <!-- DEPARTMENT -->
+  <div class="input-group" id="deptDiv" style="display:none;">
+    <i class="fa fa-building"></i>
+    <select id="department">
+      <option value="">Select Department</option>
+      <option>Manager</option>
+      <option>Employee</option>
+    </select>
+  </div>
+ 
+  <!-- CATEGORY -->
+  <div class="input-group" id="catDiv" style="display:none;">
+    <i class="fa fa-layer-group"></i>
+    <select id="category">
+      <option value="">Select Category</option>
+      <option>Network</option>
+      <option>Hardware</option>
+      <option>Software</option>
+    </select>
+  </div>
+ 
+  <button onclick="registerEmployee()">Register</button>
+  <p class="register-link">
+         Already have an account? <a href="employeelogin.html">User Login</a>
+</p>
+  <p class="register-link"><a href="about.html">Help</a>
+</p>
+  <p id="msg"></p>
+</div>
+ 
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="JAVASCRIPT/supabase.js"></script>
+ 
+<!-- 🔒 ENCRYPTION LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="JAVASCRIPT/crypto.js"></script>
+ 
+<!-- FORM HANDLING -->
+<script src="JAVASCRIPT/registeremployee.js"></script>
+<!-- <script src="JAVASCRIPT/entry-check.js"></script>  -->
+ 
+</body>
+</html>
+ 
+ 

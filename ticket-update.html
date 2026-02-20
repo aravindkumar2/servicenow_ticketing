@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ticket Update</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="./CSS/ticket-update.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="left">
+    
+    <div>
+      <h1 id="ticketNumber">Loading...</h1>
+    </div>
+  </div>
+  <!-- RIGHT -->
+  <div class="right-section">
+    <!-- PROFILE -->
+    <div class="profile" id="profile">
+      <i class="fa fa-user-circle"></i>
+      <div class="profile-text">
+        <span id="username">Loading...</span>
+        <small id="role">Loading...</small>
+      </div>
+    </div>
+      <span id="stateBadge"></span>
+  </div>
+
+  
+</header>
+
+<main class="layout">
+
+  <!-- LEFT -->
+  <section class="card">
+    <h3>Quick State Change</h3>
+
+    <div class="state-buttons">
+      <button class="pill" data-state="Open">Open</button>
+      <button class="pill" data-state="In Progress">In Progress</button>
+      <button class="pill" data-state="Resolved">Resolved</button>
+      <button class="pill" data-state="Closed">Close</button>
+    </div>
+
+    <form id="updateForm">
+
+      <div class="row two">
+        <div class="field">
+          <label>Short Description</label>
+          <input id="shortDescription" required>
+        </div>
+        <div class="field">
+          <label>Opened By</label>
+          <input id="openedBy" disabled>
+        </div>
+      </div>
+
+      <div class="row three">
+        <div class="field">
+          <label>Priority</label>
+          <input id="priority" disabled>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input id="category" disabled>
+        </div>
+        <div class="field">
+          <label>Assigned To</label>
+          <input id="assignedTo" disabled>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea id="description"></textarea>
+      </div>
+
+      <!-- ✅ Resolution Notes -->
+      <div class="fields" id="resolutionField" style="display:none;">
+        <label for="resolutionNotes">
+          Resolution Notes <span style="color:red">*</span>
+        </label>
+        <textarea
+          id="resolutionNotes"
+          placeholder="Enter resolution details..."
+          rows="4">
+        </textarea>
+      </div>
+      
+
+      <div class="row two">
+        <div class="field">
+          <label>Opened Date</label>
+          <input id="createdAt" disabled>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="#" id="cancelBtn" class="btn secondary">Back</a>
+        <button class="btn primary" type="submit">
+          <i class="fa-solid fa-floppy-disk"></i> Update Ticket
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- RIGHT -->
+  <aside class="card activity">
+    <h3>Activity & Notes</h3>
+    <div id="activityLog" class="timeline"></div>
+
+    <textarea id="noteText" placeholder="Add note or update..."></textarea>
+    <button class="btn primary" id="addNoteBtn">Add Note</button>
+  </aside>
+
+</main>
+
+<!-- ✅ ATTACHMENT PREVIEW MODAL -->
+<div id="attachmentModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span id="closeAttachmentModal"
+          style="cursor:pointer;font-size:22px;float:right;">✖</span>
+    <div id="attachmentPreviewBox"></div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="JAVASCRIPT/entry-check.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../JAVASCRIPT/supabase.js"></script>
+<script src="../JAVASCRIPT/ticket-update.js"></script>
+<script src="../JAVASCRIPT/session.js"></script>
+</body>
+</html>

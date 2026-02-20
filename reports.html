@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+ 
+  <title>Reports Dashboard</title>
+ 
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+ 
+  <!-- Reports CSS -->
+  <link rel="stylesheet" href="CSS/reports.css" />
+ 
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+ 
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+ 
+<body>
+ 
+  <!-- ================================ BREADCRUMB ================================= -->
+  <div class="breadcrumb">
+    <a href="landing.html">Back</a>
+    <span> › Reports</span>
+  </div>
+ 
+  <!-- ================================ HEADER ================================= -->
+  <h1 class="title">Service Desk Reports Dashboard</h1>
+  <p class="subtitle">Overview of tickets by status and priority</p>
+ 
+  <!-- ================================ MAIN CONTAINER ================================= -->
+  <div id="main-container">
+ 
+    <!-- LEFT SECTION -->
+    <div id="left-container">
+ 
+      <!-- TOTAL TICKETS -->
+      <div class="card total-tickets-card">
+        <h3>
+          <i class="fas fa-layer-group"></i>
+          Total Tickets
+        </h3>
+        <h1 id="total-tickets-count">0</h1>
+      </div>
+ 
+      <!-- STATUS COUNTS -->
+      <div class="card">
+        <h3>
+          <i class="fas fa-tasks"></i>
+          Tickets by Status
+        </h3>
+ 
+        <ul>
+          <li class="status-open">
+            <span class="label">
+              <i class="fas fa-folder-open status-icon"></i>
+              Open
+            </span>
+            <span id="status-open-count">0</span>
+          </li>
+ 
+          <li class="status-inprogress">
+            <span class="label">
+              <i class="fas fa-spinner status-icon"></i>
+              In Progress
+            </span>
+            <span id="status-inprogress-count">0</span>
+          </li>
+ 
+          <li class="status-resolved">
+            <span class="label">
+              <i class="fas fa-check-circle status-icon"></i>
+              Resolved
+            </span>
+            <span id="status-resolved-count">0</span>
+          </li>
+ 
+          <li class="status-closed">
+            <span class="label">
+              <i class="fas fa-lock status-icon"></i>
+              Closed
+            </span>
+            <span id="status-closed-count">0</span>
+          </li>
+        </ul>
+      </div>
+ 
+      <!-- PRIORITY COUNTS -->
+      <div class="card">
+        <h3>
+          <i class="fas fa-flag"></i>
+          Tickets by Priority
+        </h3>
+ 
+        <ul>
+          <li class="priority-critical">
+            <span class="label">
+              <i class="fas fa-skull-crossbones priority-icon"></i>
+              Critical
+            </span>
+            <span id="priority-critical-count">0</span>
+          </li>
+ 
+          <li class="priority-high">
+            <span class="label">
+              <i class="fas fa-arrow-up priority-icon"></i>
+              High
+            </span>
+            <span id="priority-high-count">0</span>
+          </li>
+ 
+          <li class="priority-medium">
+            <span class="label">
+              <i class="fas fa-exclamation priority-icon"></i>
+              Medium
+            </span>
+            <span id="priority-medium-count">0</span>
+          </li>
+ 
+          <li class="priority-low">
+            <span class="label">
+              <i class="fas fa-arrow-down priority-icon"></i>
+              Low
+            </span>
+            <span id="priority-low-count">0</span>
+          </li>
+        </ul>
+      </div>
+ 
+    </div>
+ 
+    <!-- RIGHT SECTION -->
+    <div id="right-container">
+ 
+      <!-- BAR CHART -->
+      <div class="chart-card">
+        <h3>
+          <i class="fas fa-chart-bar"></i>
+          Tickets by Status
+        </h3>
+        <canvas id="ChartBar"></canvas>
+      </div>
+ 
+      <!-- PIE CHART -->
+      <div class="chart-card">
+        <h3>
+          <i class="fas fa-chart-pie"></i>
+          Tickets by Priority
+        </h3>
+        <canvas id="PieChart"></canvas>
+      </div>
+ 
+    </div>
+ 
+  </div>
+ 
+  <!-- ================================ SCRIPTS ================================= -->
+  <script src="JAVASCRIPT/entry-check.js"></script> 
+  <script src="JAVASCRIPT/supabase.js"></script>
+  <script src="JAVASCRIPT/reports.js"></script>
+  <script src="../JAVASCRIPT/session.js"></script>
+</body>
+</html>
+ 
+ 

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ServiceDesk | List</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./CSS/Ticket-list.css" />
+</head>
+
+<body>
+
+<main class="main">
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar">
+
+    <div class="app-title">
+      <i class="fa-solid fa-ticket"></i>
+      <span>ServiceDesk</span>
+    </div>
+
+    <!-- ✅ UPDATED PROFILE -->
+    <div class="user-info">
+      <div class="avatar" id="userAvatar">?</div>
+
+      <div class="user-text">
+        <span id="username">Loading...</span>
+        <small id="userRole">Loading...</small>
+      </div>
+    </div>
+    <div class="profile-menu" id="profileMenu">
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="content">
+
+    <!-- ===== Back + Title (JS updates title text) ===== -->
+    <div class="title-row">
+      <a href="landing.html" class="back-link">
+        Back
+      </a>
+      <span class="crumb-sep">›</span>
+      <h2 class="page-title" id="pageTitle">Tickets</h2>
+    </div>
+
+    <!-- ================= FILTER BAR ================= -->
+    <div class="controls">
+
+      <!-- SEARCH (mandatory for both modes) -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search..."
+        />
+      </div>
+
+      <!-- ===== Ticket Filters ===== -->
+
+      <select id="priorityFilter">
+        <option value="">All Priorities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+
+      <select id="stateFilter">
+        <option value="">All States</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Closed">Closed</option>
+      </select>
+
+      <!-- ===== User Filters (used only when mode=users) ===== -->
+
+      <select id="roleFilter">
+        <option value="">All Roles</option>
+        <option value="admin">Admin</option>
+        <option value="itil">ITIL</option>
+        <option value="end_user">End User</option>
+      </select>
+
+      <select id="deptFilter">
+        <option value="">All Departments</option>
+      </select>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+    <div id="tableContainer"></div>
+
+  </section>
+
+</main>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="JAVASCRIPT/entry-check.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./JAVASCRIPT/supabase.js"></script>
+<script src="./JAVASCRIPT/ticket-list.js"></script>
+<script src="../JAVASCRIPT/session.js"></script>
+</body>
+</html>
