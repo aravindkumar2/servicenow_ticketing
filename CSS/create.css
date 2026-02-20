@@ -1,0 +1,268 @@
+/* ================= GLOBAL ================= */
+body {
+  background-color: #f8f9fb;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= LAYOUT ================= */
+.page-wrapper {
+  padding-top: 90px;
+  padding-bottom: 40px;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+/* ================= USER LOGO ================= */
+.user-logo {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* ================= GRID ================= */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.other-fields {
+  margin-top: 12px;
+}
+
+/* ================= INPUTS ================= */
+form-control,
+.form-select {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  height: 44px;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+ 
+/* 🔥 ADD THIS FIX */
+textarea.form-control {
+  height: auto !important;
+  min-height: 120px;
+  resize: vertical;
+}
+textarea::placeholder {
+  color: #9ca3af;
+  font-size: 14px;
+}
+ 
+
+/* ================= BUTTONS ================= */
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 12px 28px;
+}
+
+.btn-outline-secondary {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-weight: 500;
+  padding: 12px 28px;
+  background: #fff;
+}
+
+/* ================= ACTION BAR ================= */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.attachment-link {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.attachment-link:hover {
+  background: rgba(37, 99, 235, 0.1);
+  text-decoration: none;
+}
+
+/* ================= HELP BOX ================= */
+.help-box {
+  background: linear-gradient(135deg, #eef4ff, #e0e7ff);
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.help-box a {
+  text-decoration: none;
+  font-weight: 500;
+  margin-right: 12px;
+}
+
+#emailSuggestions {
+  position: absolute;
+  z-index: 999;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.error-msg {
+
+  display: block;
+
+  min-height: 18px;
+  /* 🔑 reserves space */
+
+  font-size: 12px;
+
+  margin-top: 4px;
+
+  visibility: hidden;
+
+}
+
+.error-msg.show {
+
+  visibility: visible;
+
+}
+
+/* PROFILE TEXT */
+.user-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+ 
+.user-text small {
+  font-size: 15px;
+  color: #161718;
+  font-weight: 700;
+}
+ 
+/* REMOVE ATTACHMENT LINK */
+#removeAttachment {
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+ 
+#removeAttachment:hover {
+  text-decoration: underline;
+}
+ 
+ 
+
+
+
+
+/* ================================================= */
+/* ================= RESPONSIVE ==================== */
+/* ================================================= */
+
+/* -------- TABLET -------- */
+@media (max-width: 992px) {
+
+  .page-wrapper {
+    padding: 90px 16px 40px;
+  }
+
+  .ticket-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .action-bar .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .action-bar>div {
+    justify-content: center;
+  }
+}
+
+/* -------- MOBILE -------- */
+@media (max-width: 576px) {
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .form-control,
+  .form-select {
+    height: 52px;
+    font-size: 16px;
+    padding: 16px;
+  }
+
+  textarea.form-control {
+    min-height: 100px;
+  }
+
+  .btn-primary,
+  .btn-outline-secondary {
+    padding: 16px;
+    font-size: 16px;
+    width: 100%;
+  }
+
+  .attachment-link {
+    text-align: center;
+    width: 100%;
+  }
+
+  .help-box {
+    padding: 16px;
+    font-size: 14px;
+  }
+}

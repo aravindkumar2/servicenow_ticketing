@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+ 
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+ 
+/* CONTAINER */
+.container {
+  background: #fff;
+  max-width: 420px;
+  width: 100%;
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+}
+ 
+.container h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #1e3a8a;
+}
+ 
+/* INPUT GROUP WITH ICON */
+.input-group {
+  position: relative;
+  margin-top: 10px;
+}
+ 
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 15px;
+}
+ 
+input, select {
+  width: 100%;
+  padding: 12px 12px 12px 38px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+ 
+input:focus, select:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+ 
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+ 
+button:hover {
+  background: #1e40af;
+}
+ 
+/* ERROR MESSAGE */
+.error-msg {
+  font-size: 13px;
+  min-height: 16px;
+  color: red;
+  margin-top: 3px;
+}
+ 
+/* PASSWORD RULES */
+.password-rules {
+  display: none;
+  margin: 10px 0;
+  font-size: 13px;
+}
+ 
+.password-rules li {
+  list-style: none;
+  color: #dc2626;
+}
+ 
+.password-rules li.valid {
+  color: #16a34a;
+}
+ 
+.register-link {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+.register-link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+ 
+#msg {
+  margin-top: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+ 
+
+
+/* =====================
+   MOBILE RESPONSIVE
+   ===================== */
+@media (max-width: 480px) {
+ 
+  body {
+    padding: 15px;
+    align-items: flex-start;
+  }
+ 
+  .container {
+    padding: 25px 20px;
+  }
+ 
+  .container h2 {
+    font-size: 20px;
+  }
+ 
+  input, select {
+    font-size: 14px;
+  }
+ 
+  button {
+    font-size: 15px;
+  }
+}
+ 
+@media (max-width: 360px) {
+ 
+  .container {
+   width: 92%;
+    max-width: 320px;
+    min-height: 360px;
+    padding: 32px 22px;
+    transform: translate(-50%, -50%);
+    position:fixed;
+  }
+ 
+  input, select {
+    padding: 10px 10px 10px 36px;
+    font-size: 13px;
+  }
+ 
+  button {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+ 
+ 

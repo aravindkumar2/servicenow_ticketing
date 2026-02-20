@@ -1,0 +1,106 @@
+@import url("global.css");
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* BACKGROUND */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #85a6db, #344c80);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* DASHBOARD CARD */
+.dashboard-container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 28px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+}
+
+/* HEADING */
+.dashboard-container h2 {
+  margin-bottom: 28px;
+  color: #1e3a8a;
+  font-size: 1.8rem;
+}
+
+/* BUTTONS */
+.dashboard-container button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s ease;
+}
+
+.dashboard-container button i {
+  font-size: 18px;
+}
+
+/* Hover / Active */
+.dashboard-container button:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+.dashboard-container button:active {
+  transform: scale(0.98);
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  background: #dc2626;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+  body {
+    align-items: flex-start;
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .dashboard-container {
+    padding: 28px 20px;
+    
+  }
+
+  .dashboard-container h2 {
+    font-size: 1.6rem;
+  }
+
+  .dashboard-container button {
+    font-size: 15px;
+    padding: 13px;
+  }
+
+  .dashboard-container button i {
+    font-size: 17px;
+  }
+}

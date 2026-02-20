@@ -1,0 +1,164 @@
+@import url("global.css");
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+}
+ 
+ 
+.container {
+    position: fixed;        
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px 35px;
+    width: 380px;
+    max-width: 90%;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+ 
+/* PORTAL HEADER */
+.portal-header {
+  margin-bottom: 25px;
+}
+ 
+.portal-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #154775;
+  margin-bottom: 6px;
+}
+ 
+.portal-subtitle {
+  font-size: 1.95rem;
+  font-weight: 600;
+  color: #0a65e3;
+  letter-spacing: 0.5px;
+}
+ 
+ 
+input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 1px solid #d0d7de;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.25s ease;
+}
+ 
+input:focus {
+    border-color: #00b4d8;
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.15);
+}
+ 
+/* CAPTCHA ROW */
+.captcha-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 35px;
+    margin: 10px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+ 
+#captchaCanvas {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+ 
+/* REFRESH BUTTON STYLE */
+.captcha-refresh {
+    padding: 0;
+    border-radius: 0;
+    font-size: 34px;
+    line-height: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}    
+
+ 
+/* ERROR MESSAGE STYLING */
+.error-msg {
+    margin: -8px 0 10px 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: red;
+    text-align: left;
+    min-height: 16px;
+}
+ 
+/* PASSWORD RULES */
+.password-rules {
+    font-size: 13px;
+    margin: 6px 0 4px;
+}
+ 
+.password-rules div {
+    color: red;
+}
+ 
+.password-rules .valid {
+    color: green;
+}
+ 
+/* LOGIN BUTTON */
+.login-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(45deg, #007bff, #00b4d8);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+ 
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+.register-link {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+.register-link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+ 
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+ 

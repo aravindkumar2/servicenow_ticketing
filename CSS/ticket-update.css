@@ -1,0 +1,430 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+ 
+body {
+  background: #f8fafc;
+  color: #111827;
+}
+ 
+/* =========================
+   TOP BAR
+========================= */
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+ 
+.topbar .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+ 
+.topbar .left i {
+  color: #2563eb;
+  font-size: 16px;
+}
+ 
+.topbar h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+ 
+.topbar p {
+  font-size: 13px;
+  color: #6b7280;
+}
+ 
+/* ===== RIGHT SIDE (BADGES + PROFILE) ===== */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* background: #f3f4f6; */
+  padding: 6px 12px;
+  border-radius: 999px;
+  /* cursor: pointer;
+  transition: background 0.2s ease; */
+}
+
+/* .profile:hover {
+  background: #e5e7eb;
+} */
+
+.profile i {
+  font-size: 32px;
+  color: #1563cf;
+}
+
+.profile-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.profile-text span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.profile-text small {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.layout {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  gap: 24px;
+}
+ 
+/* =========================
+   CARD
+========================= */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+ 
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+ 
+/* =========================
+   STATE BUTTONS
+========================= */
+.state-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+ 
+.pill {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+ 
+.pill:hover {
+  background: #f3f4f6;
+}
+ 
+/* ACTIVE STATES */
+.pill.active[data-state="Open"] {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+ 
+.pill.active[data-state="In Progress"] {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #d97706;
+}
+ 
+.pill.active[data-state="Resolved"] {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+ 
+.pill.active[data-state="Closed"] {
+  background: #374151;
+  color: #ffffff;
+  border-color: #374151;
+}
+ 
+/* =========================
+   FORM FIELDS
+========================= */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+ 
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #374151;
+}
+ 
+.field input,
+.field textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #ffffff;
+}
+ 
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+ 
+.fields textarea {
+  border: 1px solid #d1d5db;
+  width: 100%;
+  padding: 8px;
+  resize: vertical;
+  border-radius: 8px;
+}
+ 
+.field input:disabled,
+.field textarea:disabled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+ 
+/* =========================
+   GRID ROWS
+========================= */
+.row.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+ 
+.row.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+ 
+/* =========================
+   ACTION BUTTONS
+========================= */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+ 
+.btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+ 
+.btn.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+ 
+/* .btn.secondary {
+  background: #e5e7eb;
+  color: #111827;
+} */
+ 
+/* =========================
+   ACTIVITY PANEL
+========================= */
+.activity {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 35px);
+}
+ 
+.timeline {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+  margin-bottom: 16px;
+}
+ 
+.log {
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+ 
+.log strong {
+  font-weight: 600;
+}
+ 
+.activity textarea {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 10px;
+  font-size: 14px;
+  min-height: 80px;
+  margin-bottom: 10px;
+}
+ 
+/* =========================
+   ACTIVITY SCROLLBAR
+========================= */
+.timeline::-webkit-scrollbar {
+  width: 6px;
+}
+ 
+.timeline::-webkit-scrollbar-thumb {
+  background: #cbd5f5;
+  border-radius: 6px;
+}
+ 
+.timeline::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: white;
+  padding: 16px;
+  width: 80%;
+  height: 80%;
+  border-radius: 8px;
+  overflow: auto;
+}
+
+#attachmentPreviewBox img {
+  max-width: 100%;
+}
+
+#attachmentPreviewBox iframe {
+  width: 100%;
+  height: 100%;
+}
+
+button:disabled,
+.pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+ 
+/* =========================
+   MOBILE RESPONSIVE - SINGLE FIELD VIEW
+========================= */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 20px;
+  }
+ 
+  .activity {
+    order: 2;
+  }
+ 
+  /* SINGLE FIELD - Stack all rows vertically */
+  .row.two {
+    grid-template-columns: 1fr !important;
+  }
+ 
+  .row.three {
+    grid-template-columns: 1fr !important;
+  }
+ 
+  /* Vertical state buttons */
+  .state-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+ 
+  .pill {
+    padding: 12px 16px;
+    text-align: center;
+    min-height: 48px;
+  }
+ 
+  /* Full width action buttons */
+  .actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+ 
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+ 
+  /* Mobile card padding */
+  .card {
+    padding: 20px;
+  }
+}
+ 
+/* =========================
+   EXTRA SMALL MOBILE
+========================= */
+@media (max-width: 480px) {
+  .topbar {
+    padding: 12px 16px;
+  }
+ 
+  .topbar h1 {
+    font-size: 16px;
+  }
+ 
+  .layout {
+    padding: 12px;
+  }
+ 
+  .card {
+    padding: 16px;
+  }
+ 
+  .field input,
+  .field textarea {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+}
+ 
+ 

@@ -1,0 +1,86 @@
+@import url("global.css");
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Full page background */
+body {
+  min-height: 100vh;
+  background: 
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("https://images.unsplash.com/photo-1521791136064-7986c2920216") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-color: none !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* important for mobile */
+}
+
+/* Center card */
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  width: 100%;
+  max-width: 360px; /* desktop limit */
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* Heading */
+.container h2 {
+  margin-bottom: 30px;
+  color: #333;
+  font-size: 26px;
+}
+
+/* Buttons layout */
+.button-group {
+  display: flex;
+  gap: 20px;
+}
+
+/* Buttons */
+button {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+/* 🔹 MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  .container h2 {
+    font-size: 22px;
+  }
+
+  .button-group {
+    flex-direction: column; /* stack buttons */
+  }
+
+  button {
+    width: 100%;
+    font-size: 15px;
+  }
+}

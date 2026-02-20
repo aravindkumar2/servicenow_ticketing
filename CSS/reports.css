@@ -1,0 +1,265 @@
+/* ================================
+   BASIC RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+ 
+/* ================================
+   PAGE
+================================ */
+body {
+  background-color: #f2f4f8;
+  padding: 22px;
+  color: #111827;
+  font-size: 15px;
+}
+ 
+/* ================================
+   BREADCRUMB
+================================ */
+.breadcrumb {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+ 
+.breadcrumb a {
+  text-decoration: none;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+ 
+/* ================================
+   TITLE
+================================ */
+.title {
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-align: center;
+}
+ 
+.subtitle {
+  font-size: 18px;
+  color: #374151;
+  margin-bottom: 22px;
+  text-align: center;
+}
+ 
+/* ================================
+   MAIN LAYOUT
+================================ */
+#main-container {
+  display: flex;
+  gap: 22px;
+  align-items: stretch;
+}
+ 
+#left-container {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+ 
+#right-container {
+  width: 65%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+ 
+/* ================================
+   CARDS (COMMON)
+================================ */
+.card,
+.chart-card {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+ 
+.card h3,
+.chart-card h3 {
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+ 
+/* ================================
+   ICON VISIBILITY
+================================ */
+.card h3 i,
+.chart-card h3 i {
+  color: #1d4ed8;
+  font-size: 18px;
+}
+ 
+/* ================================
+   TOTAL TICKETS
+================================ */
+.total-tickets-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 120px;
+}
+ 
+.total-tickets-card h1 {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1d4ed8;
+  margin-top: 8px;
+}
+ 
+/* ================================
+   LIST STYLES
+================================ */
+.card ul {
+  list-style: none;
+}
+ 
+.card ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  background-color: #f9fafb;
+  border-left: 6px solid;
+  border-radius: 10px;
+  font-size: 15px;
+}
+ 
+.card ul li:last-child {
+  margin-bottom: 0;
+}
+ 
+/* ================================
+   LABEL + ICON STYLE (NEW)
+================================ */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.status-icon,
+.priority-icon {
+  font-size: 16px;
+  width: 18px;
+  text-align: center;
+  opacity: 0.85;
+}
+ 
+/* ================================
+   STATUS COLORS
+================================ */
+.status-open { border-color: #ef4444; }
+.status-inprogress { border-color: #3b82f6; }
+.status-resolved { border-color: #22c55e; }
+.status-closed { border-color: #6b7280; }
+ 
+/* ================================
+   PRIORITY COLORS
+================================ */
+.priority-critical { border-color: #7f1d1d; }
+.priority-high { border-color: #dc2626; }
+.priority-medium { border-color: #f59e0b; }
+.priority-low { border-color: #16a34a; }
+ 
+/* ================================
+   CHART SIZE & FIT FIX
+================================ */
+.chart-card {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+ 
+.chart-card canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 300px;
+}
+ 
+.chart-card > div {
+  flex: 1;
+}
+ 
+.chart-card .chartjs-render-monitor {
+  width: 100% !important;
+  height: 100% !important;
+}
+/* ================================
+   SUB-FIELD ICON COLORS
+================================ */
+ 
+/* STATUS ICON COLORS */
+.status-open .status-icon {
+  color: #ef4444;      /* Red */
+}
+ 
+.status-inprogress .status-icon {
+  color: #3b82f6;      /* Blue */
+}
+ 
+.status-resolved .status-icon {
+  color: #22c55e;      /* Green */
+}
+ 
+.status-closed .status-icon {
+  color: #6b7280;      /* Gray */
+}
+ 
+/* PRIORITY ICON COLORS */
+.priority-critical .priority-icon {
+  color: #7f1d1d;      /* Dark Red */
+}
+ 
+.priority-high .priority-icon {
+  color: #dc2626;      /* Red */
+}
+ 
+.priority-medium .priority-icon {
+  color: #f59e0b;      /* Amber */
+}
+ 
+.priority-low .priority-icon {
+  color: #16a34a;      /* Green */
+}
+.status-icon,
+.priority-icon {
+  font-weight: 900;
+}
+ 
+ 
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+  #main-container {
+    flex-direction: column;
+  }
+ 
+  #left-container,
+  #right-container {
+    width: 100%;
+  }
+ 
+  .chart-card {
+    min-height: auto;
+  }
+}
+ 
+ 
